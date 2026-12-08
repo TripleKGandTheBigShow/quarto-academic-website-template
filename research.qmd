@@ -8,6 +8,10 @@ subtitle: "What I have been working on lately."
 
 [Check out this assignment I worked on](research_poster.html)
 
+<iframe src="final_poster.html" width="100%" height="900"></iframe>
+[Here is an assignment I did regarding George W. Bush's Administration](final_poster.html)
+
+
 ## What I'm curious about
 
 I landed into Political Science because I was having numerous debates with friends who held all sorts of political beliefs and my most convincing arguments were arguments backed by statistics. However, statistics can never tell the full story. 

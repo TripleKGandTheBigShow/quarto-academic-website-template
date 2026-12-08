@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bush-Era Photos and Speeches</title>
+<style>
+  .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  :root {
+    --navy: #1f3a5f;
+    --blue: #3a6ea5;
+    --light: #f4f6f9;
+    --ink: #222;
+    --accent: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.45;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 40px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 2.2rem; }
+  header p { margin: 0; font-size: 1.05rem; opacity: 0.9; }
+  .grid {
+    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 24px 40px 40px;
+  }
+  section {
+    background: var(--light);
+    border-top: 5px solid var(--blue);
+    border-radius: 6px;
+    padding: 16px 20px;
+  }
+  section.wide { grid-column: span 2; }
+  section.full { grid-column: span 3; }
+  h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--navy); }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  img { max-width: 100%; height: auto; border-radius: 4px; background: #fff; }
+  .todo { color: var(--accent); font-weight: 600; }
+  .stat { font-size: 1.6rem; font-weight: 700; color: var(--blue); }
+  .small { font-size: 0.85rem; color: #555; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #d5dae1; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; padding: 16px; }
+    section.wide, section.full { grid-column: span 1; }
+    header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Images and Words of the Bush Presidency</h1>
+  <p>Photo brightness and face analysis, plus sentiment and topic modeling of 57 presidential speeches</p>
+  <p class="small" style="color:#dfe6ee;">Johnny Amato &middot; RStudio Final Project</p>
+</header>
+
+<div class="grid">
+
+  <section>
+    <h2>Research Question</h2>
+    <p>How do the visual style of Bush-era photographs and the language of his speeches reflect the major events of his presidency?</p>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <ul>
+      <li><strong>51 photographs</strong> from the George W. Bush White House archive
+(georgewbush-whitehouse.archives.gov), with captions from the same site.</li>
+      <li><strong>57 speeches</strong> (50 Saturday weekly addresses and 7 State of the Union addresses), from 2001 to 2008.</li>
+      <li>Speech transcripts from the American Presidency Project.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Methods</h2>
+    <ul>
+      <li><strong>Photos:</strong> average brightness (0 to 1) and face detection in R (magick).</li>
+      <li><strong>Speeches:</strong> text cleaned with stopword removal and lemmatization.</li>
+      <li><strong>Sentiment:</strong> Bing Liu dictionary, scored per word.</li>
+      <li><strong>Topics:</strong> I used LDA topic model with 4 topics.</li>
+    </ul>
+  </section>
+
+ <section class="wide">
+  <h2>Photo Findings</h2>
+  <ul>
+    <li>The average photo brightness is 0.36 on a 0 to 1 scale, so the typical photo is fairly dark. The range runs from 0.09 (a dim indoor event) to 0.69 (a daytime event outdoors).</li>
+    <li>The photos detect an average of 2.8 faces, and 11 of 51 have none.</li>
+    <li>The largest face takes up only about 2% of a photo on average, so most are wide scenes.</li>
+  </ul>
+ <div class="img-row">
+  <img src="outputs/brightness_histogram.png" alt="Histogram of photo brightness">
+  <img src="outputs/face_histogram.png" alt="Detected faces per photograph">
+</div>
+<img src="outputs/dark_light.png" alt="Darkest and lightest photographs">
+<p class="small">Darkest (left, 0.09) and lightest (right, 0.69) photographs.</p>
+</section>
+
+  <section>
+    <h2>Key Takeaways: Photos</h2>
+    <p>The photos are mostly showing people in wide scenes rather than close-up portraits. About a fifth of the photos is a shot of a crowd with six or more identifiable faces. The Bush administration is assumedly projecting more of a communal feel with the pictures from this time period.  </p>
+    <img src="outputs/most_faces.jpg" alt="Photograph with the most detected faces">
+<p class="small">The photograph with the most detected faces (10), shown with detection boxes.</p>
+  </section>
+
+  <section class="wide">
+    <h2>Speech Sentiment Over Time</h2>
+    <img src="outputs/sentiment.png" alt="Average sentiment per word by year">
+    <p class="small">Average dictionary sentiment per word, by year. 2006 to 2008 each contain one State of the Union only.</p>
+  </section>
+
+  <section>
+    <h2>What the Sentiment Shows</h2>
+    <ul>
+      <li>2001 and 2002 score lowest per word in terms of sentiment. 2002 is slightly negative which matches the post-9/11 focus on attacks and war.</li>
+      <li>The sentiment scores rise in 2003 and stay  positive through 2005.</li>
+      <li>Overall, both speech types are leaning towards being positive: State of the Union addresses score slightly higher per word (0.022) than weekly addresses (0.015).</li>
+      <li>The dictionary matched only about 8% of words, so scores reflect a small share of each speech.</li>
+    </ul>
+  </section>
+
+  <section class="wide">
+    <h2>Topics in the Speeches</h2>
+    <img src="outputs/topics.png" alt="Average topic share per speech">
+    <p class="small">Average share of each speech belonging to each topic.</p>
+  </section>
+
+  <section>
+    <h2>The Four Topics</h2>
+    <table>
+      <tr><th>Topic</th><th>Top words</th></tr>
+      <tr><td>Iraq war and terrorism</td><td>iraq, terrorist, security, force, freedom, war</td></tr>
+      <tr><td>Economy and families</td><td>tax, child, economy, job, worker</td></tr>
+      <tr><td>Iraq threat and Medicare</td><td>weapon, regime, threat, drug, senior, medicare</td></tr>
+      <tr><td>Law and Congress</td><td>law, federal, border, bill, senate, court</td></tr>
+    </table>
+    <p class="small">The Iraq war and terrorism topic is the largest at about a third of the text.</p>
+  </section>
+
+  <section class="full">
+    <h2>Conclusions and Limitations</h2>
+    <ul>
+      <li>The topics of Iraq and terrorism dominate the speeches, and sentiment is significantly negative right after 9/11 and in 2002. What is interesting is the increase in positive sentiment we see from 2003 onwards. One can argue that the Bush administration wanted to portray the Invasion of Iraq and the larger GWOT in a positive light. </li>
+      <li>Limitations: I only have 51 photos and 57 speeches, a dictionary that matches few words, uneven numbers of speeches per year, and topic labels that are my own interpretation of the top words.</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>
